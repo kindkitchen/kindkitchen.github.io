@@ -1,7 +1,7 @@
 # Only these files belong to Pages. Never copy the repository or its submodules.
 export def main []: record<apply: bool> -> nothing {
     let opts = $in
-    let files = [index.html site.css sprout.svg cv.pdf cv/index.html hello-world/index.html hello-world/night.png]
+    let files = [index.html site.css sprout.svg favicon.ico cv.pdf cv/index.html hello-world/index.html hello-world/night.png]
     let missing = $files | where {|file| ($file | path type) != file }
     if ($missing | is-not-empty) { error make {msg: $'Missing: ($missing | str join ", ")'} }
 
