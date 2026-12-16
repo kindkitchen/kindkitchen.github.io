@@ -1,0 +1,4 @@
+[submodule "genv"]
+	path = genv
+	url = https://github.com/kindkitchen/genv.git
+	branch = main
