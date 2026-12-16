@@ -1,0 +1,4 @@
+[[submodule.genv]]
+remote = "origin"
+url = "https://github.com/kindkitchen/genv.git"
+branch = "main"

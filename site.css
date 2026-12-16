@@ -1,0 +1,72 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --mint: #85ffd1;
+  --nav: 64px;
+  --width: min(1120px, 88vw);
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #101329;
+  color: #f6f7ff;
+}
+body { margin: 0 }
+header, nav, a { display: flex; align-items: center }
+header { width: var(--width); height: var(--nav); margin: auto; justify-content: space-between }
+a { color: inherit; text-decoration: none; gap: .45rem }
+a:hover, a[aria-current], h1 span { color: var(--mint) }
+:focus-visible { outline: 3px solid #ffc486; outline-offset: 4px }
+.brand { font: bold 18px ui-monospace, monospace; letter-spacing: -.06em }
+nav { gap: clamp(14px, 3vw, 36px); font-size: .9rem; font-weight: 550 }
+.resume, object, .scene { width: 100%; height: calc(100dvh - var(--nav)) }
+object { display: block; border: 0 }
+.fallback { padding: 18vh 1rem 0; text-align: center }
+.fallback h1 { margin: 0 }
+.scene { position: relative; display: grid; align-items: center; min-height: 490px; isolation: isolate }
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: min(37.16vw, 497px);
+  z-index: -1;
+  background: url("/hello-world/night.png") center / min(145vw, 1940px) auto no-repeat;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(transparent, black 17% 87%, transparent);
+}
+.scene > div { width: var(--width); margin: auto }
+.scene h1 {
+  margin: 0;
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  line-height: .96;
+  letter-spacing: -.045em;
+}
+p { color: #ccd0eb; font-size: clamp(1rem, 1.4vw, 1.2rem); margin: 1.5em 0 }
+.scene p { max-width: min(34ch, 37vw); text-wrap: pretty }
+.button {
+  display: inline-flex;
+  background: var(--mint);
+  color: #101329;
+  padding: .8rem 1.3rem;
+  font-weight: 700;
+  gap: 1.4rem;
+  border-radius: 6px;
+  box-shadow: 0 4px #409e83;
+}
+.button:hover { background: white; color: #101329 }
+.button:active { transform: translateY(3px); box-shadow: none }
+@media (max-width: 700px) {
+  :root { --width: 90vw; --nav: 56px }
+  .brand { font-size: 15px; gap: .25rem }
+  .brand img { width: 20px }
+  nav { font-size: 13px }
+  .scene { align-items: start; padding: 8vh 0 59vw; height: auto; min-height: calc(100svh - var(--nav)) }
+  .scene::before {
+    inset: auto 0 0;
+    height: 67vw;
+    mask-image: linear-gradient(transparent, black 22% 93%, transparent);
+    background-size: auto 100%;
+    background-position: 79% center;
+  }
+  .scene h1 { font-size: clamp(4rem, 19vw, 6rem) }
+  .scene p { max-width: 34ch }
+}
+@media (max-width: 365px) { .brand img { display: none } }

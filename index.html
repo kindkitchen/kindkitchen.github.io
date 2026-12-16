@@ -3,9 +3,31 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hello world</title>
+    <meta name="theme-color" content="#101329">
+    <meta name="description" content="Nikita Moiseienko, full-stack TypeScript engineer. Read the latest résumé.">
+    <title>Nikita Moiseienko · kindkitchen</title>
+    <link rel="icon" href="/sprout.svg">
+    <link rel="stylesheet" href="/site.css">
   </head>
   <body>
-    <h1>Hello world</h1>
+    <header>
+      <a class="brand" href="/">
+        <img alt="" src="/sprout.svg" width="28" height="28">
+        kindkitchen
+      </a>
+      <nav aria-label="Main">
+        <a href="/hello-world/">Hello world</a>
+        <a href="https://iam-pager.kindkitchen.deno.net/nik">Résumé <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main class="resume">
+      <object data="https://iam-pager.kindkitchen.deno.net/nik" type="application/pdf" aria-label="Nikita Moiseienko’s résumé">
+        <div class="fallback">
+          <h1>Nikita Moiseienko</h1>
+          <p>Full-stack TypeScript engineer</p>
+          <a class="button" href="https://iam-pager.kindkitchen.deno.net/nik">Open résumé <span aria-hidden="true">↗</span></a>
+        </div>
+      </object>
+    </main>
   </body>
 </html>
