@@ -25,9 +25,15 @@ export def main []: record<apply: bool> -> nothing {
     }
 
     print $'Pages: ($files | str join ", ") → dist/'
-    if not $opts.apply { return }
+    if not $opts.apply {
+        ^python3 scripts/build-publications.py ...$files
+        return
+    }
+    # Validate the extra publication tree before writing any files.
+    ^python3 scripts/build-publications.py ...$files
     mkdir dist/cv dist/hello-world
     for file in $files { cp $file (['dist' $file] | path join) }
+    ^python3 scripts/build-publications.py --apply ...$files
 }
 
 export def repl []: record<apply: bool> -> record<apply: bool> {
