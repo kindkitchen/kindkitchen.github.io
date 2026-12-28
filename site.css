@@ -70,4 +70,8 @@ p { color: #c6d9cd; font-size: clamp(1rem, 1.4vw, 1.2rem); margin: 1.5em 0 }
   .scene h1 { font-size: clamp(4rem, 19vw, 6rem) }
   .scene p { max-width: 34ch }
 }
-@media (max-width: 365px) { .brand img { display: none } }
+@media (max-width: 520px) {
+  :root { --nav: 84px }
+  header { flex-direction: column; justify-content: center; gap: .5rem }
+  nav { width: min(100%, 360px); justify-content: space-between; gap: 0; font-size: min(3.7vw, 13px) }
+}
