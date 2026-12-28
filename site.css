@@ -21,7 +21,7 @@ nav { gap: clamp(14px, 3vw, 36px); font-size: .9rem; font-weight: 550 }
 object { display: block; border: 0 }
 .fallback { padding: 18vh 1rem 0; text-align: center }
 .fallback h1 { margin: 0 }
-.scene { position: relative; display: grid; align-items: center; min-height: 490px; isolation: isolate }
+.scene { position: relative; display: grid; align-items: center; min-height: min-content; padding: 2rem 0; isolation: isolate }
 .scene::before {
   content: "";
   position: absolute;
@@ -41,7 +41,7 @@ object { display: block; border: 0 }
   letter-spacing: -.045em;
 }
 p { color: #c6d9cd; font-size: clamp(1rem, 1.4vw, 1.2rem); margin: 1.5em 0 }
-.scene p { max-width: min(34ch, 37vw); text-wrap: pretty }
+.scene p { max-width: min(34ch, 37vw); margin-bottom: .75em; text-wrap: pretty }
 .button {
   display: inline-flex;
   background: var(--leaf);
@@ -70,8 +70,4 @@ p { color: #c6d9cd; font-size: clamp(1rem, 1.4vw, 1.2rem); margin: 1.5em 0 }
   .scene h1 { font-size: clamp(4rem, 19vw, 6rem) }
   .scene p { max-width: 34ch }
 }
-@media (max-width: 520px) {
-  :root { --nav: 84px }
-  header { flex-direction: column; justify-content: center; gap: .5rem }
-  nav { width: min(100%, 360px); justify-content: space-between; gap: 0; font-size: min(3.7vw, 13px) }
-}
+@media (max-width: 365px) { .brand img { display: none } }
